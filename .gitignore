@@ -1,0 +1,16 @@
+**/bin/
+**/obj/
+.vs/
+.idea/
+artifacts/
+TestResults/
+*.user
+*.suo
+*.log
+config.json
+journal.json
+*.corrupt-*
+*.tmp
+.env
+.env.*
+!.env.example
