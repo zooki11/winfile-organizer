@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <PublishTrimmed>false</PublishTrimmed>
+    <ApplicationIcon>Assets\WinFileOrganizer.ico</ApplicationIcon>
+    <Product>WinFileOrganizer</Product>
+    <Description>Локальная сортировка файлов и поиск по документам</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+    <ProjectReference Include="..\WinFileOrganizer.Core\WinFileOrganizer.Core.csproj" />
+  </ItemGroup>
+</Project>

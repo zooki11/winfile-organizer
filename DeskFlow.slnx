@@ -1,5 +1,0 @@
-<Solution>
-  <Project Path="DeskFlow.Core/DeskFlow.Core.csproj" />
-  <Project Path="DeskFlow.App/DeskFlow.App.csproj" />
-  <Project Path="DeskFlow.Tests/DeskFlow.Tests.csproj" />
-</Solution>

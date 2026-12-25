@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="WinFileOrganizer.Core/WinFileOrganizer.Core.csproj" />
+  <Project Path="WinFileOrganizer.App/WinFileOrganizer.App.csproj" />
+  <Project Path="WinFileOrganizer.Tests/WinFileOrganizer.Tests.csproj" />
+</Solution>

@@ -1,23 +1,36 @@
-# DeskFlow
+# WinFileOrganizer
 
-[![Windows build](https://github.com/noban228337-bit/deskflow-windows-organizer/actions/workflows/windows.yml/badge.svg)](https://github.com/noban228337-bit/deskflow-windows-organizer/actions/workflows/windows.yml)
+[![Windows build](https://github.com/zooki11/winfile-organizer/actions/workflows/windows.yml/badge.svg)](https://github.com/zooki11/winfile-organizer/actions/workflows/windows.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-DeskFlow наводит порядок в выбранных папках и находит фразы **внутри** документов. Это нативная программа для Windows x64 на C#, .NET 10 и WPF. Поиск идёт на компьютере, не отправляет документы наружу и не запускает Office для извлечения текста.
+WinFileOrganizer наводит порядок в выбранных папках и находит фразы **внутри** документов. Это нативная программа для Windows x64 на C#, .NET 10 и WPF. Поиск идёт локально на компьютере, не отправляет документы наружу и не запускает Office для извлечения текста.
 
-![Окно поиска в DeskFlow с синтетическими документами](docs/search.png)
+![Окно поиска в WinFileOrganizer с синтетическими документами](docs/search.png)
 
 ## Начало работы
 
-1. Скачайте подходящий ZIP-артефакт из успешного прогона [Windows build](https://github.com/noban228337-bit/deskflow-windows-organizer/actions/workflows/windows.yml) и распакуйте его. GitHub может потребовать вход, чтобы скачать артефакт.
-2. Запустите DeskFlow.App.exe. Для первого прогона не выключайте **Dry-Run**: добавьте папку на вкладке «Монитор и журнал», затем нажмите «Разобрать сейчас». Журнал покажет, что сделает каждое правило, не создавая каталоги и не изменяя исходные файлы.
-3. Проверьте направления в журнале. Когда всё совпадает, выключите Dry-Run и подтвердите ручной запуск или старт фонового наблюдения.
+1. Скачайте подходящий ZIP-архив из [Releases (`v1.0.0`)](https://github.com/zooki11/winfile-organizer/releases/tag/v1.0.0) (или из артефактов успешного прогона [Windows build](https://github.com/zooki11/winfile-organizer/actions/workflows/windows.yml)) и распакуйте его.
+2. Перед запуском при желании сверьте `SHA-256` ниже (`Get-FileHash .\WinFileOrganizer.App.exe -Algorithm SHA256`).
+3. Запустите `WinFileOrganizer.App.exe`. Для первого прогона не выключайте **Dry-Run**: добавьте папку на вкладке «Монитор и журнал», затем нажмите «Разобрать сейчас». Журнал покажет, что сделает каждое правило, не создавая каталоги и не изменяя исходные файлы.
+4. Проверьте направления в журнале. Когда всё совпадает, выключите Dry-Run и подтвердите ручной запуск или старт фонового наблюдения.
 
-| Артефакт | Что требуется |
+| Артефакт | Что требуется | Размер |
+| --- | --- | --- |
+| `WinFileOrganizer-v1.0.0-win-x64-framework.zip` | Windows x64 и [.NET 10 Desktop Runtime x64](https://dotnet.microsoft.com/download/dotnet/10.0) | ~1,9 МБ ZIP (~5,8 МБ `.exe`) |
+| `WinFileOrganizer-v1.0.0-win-x64-self-contained.zip` | Windows x64. Рантайм включён; устанавливать .NET отдельно не нужно | ~68,2 МБ ZIP (~73,7 МБ `.exe`) |
+
+Оба варианта упакованы как один исполняемый файл (`PublishSingleFile=true`); сторонние лицензии лежат рядом в архиве (`licenses/`, `THIRD_PARTY_NOTICES.md`).
+
+> **Предупреждение Windows SmartScreen:** сборки не подписаны сертификатом подписи кода (EV/OV), поэтому при первом запуске Windows SmartScreen может показать предупреждение *«Система Windows защитила ваш компьютер»*. Используйте сборки только из этого репозитория, проверяйте `SHA-256` или соберите программу из исходников.
+
+### Контрольные суммы `SHA-256` (`v1.0.0`)
+
+| Файл | SHA-256 |
 | --- | --- |
-| DeskFlow-win-x64-framework | Windows x64 и [.NET 10 Desktop Runtime x64](https://dotnet.microsoft.com/download/dotnet/10.0) |
-| DeskFlow-win-x64-self-contained | Windows x64. Рантайм включён; устанавливать .NET отдельно не нужно |
-
-Оба варианта имеют один исполняемый файл. Сборки не подписаны, поэтому Windows может показать предупреждение. Используйте сборку из данного репозитория и проверяйте её происхождение.
+| `WinFileOrganizer-v1.0.0-win-x64-framework.zip` | `4D1A6FC022A3213BC67837EAC8FC048BA5FFCC53AB0BAFB285C279588D646A12` |
+| `framework/WinFileOrganizer.App.exe` | `C9C9E58E0F99CA7F5C003E6269D196E3D4E8CE7411632D864CCE135D06764B8A` |
+| `WinFileOrganizer-v1.0.0-win-x64-self-contained.zip` | `5B7711821BA6A5073DC439C8F82FEC5626060F0FA507B7FB0371E584EA34AAA3` |
+| `self-contained/WinFileOrganizer.App.exe` | `602A1F1B29F7EACE2241AC3F7CA2A3CF6533647146427C0A8581523D5ACAA296` |
 
 ## Три вкладки
 
@@ -38,16 +51,16 @@ DeskFlow наводит порядок в выбранных папках и н�
 
 Папка назначения задаётся абсолютным путём или относительно папки исходного файла. Переименование действует только в исходной папке. Шаблон **{yyyy}-{MM}/{name}** раскладывает файлы в папки по месяцу изменения; **{name}** включает расширение, **{stem}** его исключает, **{ext}** выдаёт расширение без точки. Доступны также **{dd}**, **{MM}**, **{yyyy}**. Даты считаются в UTC.
 
-Занятые имена не перезаписываются: DeskFlow подбирает суффикс **(1)**, **(2)** и далее. При откате перенос или переименование возвращает файл по исходному пути; при откате копирования убирается только созданная копия. DeskFlow проверяет содержимое файла назначения перед откатом и не перезаписывает появившийся на исходном месте файл.
+Занятые имена не перезаписываются: WinFileOrganizer подбирает суффикс **(1)**, **(2)** и далее. При откате перенос или переименование возвращает файл по исходному пути; при откате копирования убирается только созданная копия. Программа проверяет содержимое файла назначения перед откатом и не перезаписывает появившийся на исходном месте файл.
 
-Состояние и правила лежат в **%AppData%\DeskFlow\config.json**, журнал выполненных операций в **%AppData%\DeskFlow\journal.json**. Повреждённому конфигу программа пытается оставить копию и загружает безопасные значения. При запуске наблюдение выключено, Dry-Run включён. Сворачивание и закрытие окна отправляют программу в трей; для завершения выберите «Выход» в его меню. **Ctrl + Shift + F** открывает вкладку поиска, если сочетание свободно. Автозапуск через HKCU Run включается только по вашему выбору в окне приложения и сам по себе не включает наблюдение.
+Состояние и правила лежат в **%AppData%\WinFileOrganizer\config.json**, журнал выполненных операций в **%AppData%\WinFileOrganizer\journal.json**. Повреждённому конфигу программа пытается оставить копию и загружает безопасные значения. При запуске наблюдение выключено, Dry-Run включён. Сворачивание и закрытие окна отправляют программу в трей; для завершения выберите «Выход» в его меню. **Ctrl + Shift + F** открывает вкладку поиска, если сочетание свободно. Автозапуск через HKCU Run включается только по вашему выбору в окне приложения и сам по себе не включает наблюдение.
 
-### Что ищет DeskFlow
+### Что ищет WinFileOrganizer
 
 | Форматы | Как читаются |
 | --- | --- |
 | TXT, MD, CSV, JSON | Обычный текст, включая UTF‑8, Unicode с BOM и Windows‑1251 |
-| DOCX | ZIP и word/document.xml; только основная часть документа |
+| DOCX | ZIP и `word/document.xml`; только основная часть документа |
 | PDF | Текстовый слой через [PdfPig](https://github.com/UglyToad/PdfPig) |
 
 OCR нет: сканы без текстового слоя нужно предварительно распознать. Поиск показывает до 250 совпавших файлов; PDF читается до 500 страниц. Пределы размера: 8 МиБ для текстовых файлов и 64 МиБ для DOCX/PDF. Повреждённые или недоступные документы не прерывают поиск по остальным файлам. Кэш хранится в памяти, не нужен отдельный индекс на диске.
@@ -56,9 +69,9 @@ OCR нет: сканы без текстового слоя нужно пред�
 
 ```mermaid
 flowchart LR
-    W["DeskFlow.App: WPF, MVVM, трей и Win32"] --> Core
-    T["DeskFlow.Tests: xUnit, временные файлы"] --> Core
-    subgraph Core["DeskFlow.Core: .NET, без WPF"]
+    W["WinFileOrganizer.App: WPF, MVVM, трей и Win32"] --> Core
+    T["WinFileOrganizer.Tests: xUnit, временные файлы"] --> Core
+    subgraph Core["WinFileOrganizer.Core: .NET, без WPF"]
         Watch["FolderWatcherService"] --> Rule["RuleEngine + журнал и Undo"]
         Search["DocumentSearchService"]
         Config["ConfigStore"]
@@ -67,22 +80,22 @@ flowchart LR
 
 | Проект | Назначение |
 | --- | --- |
-| DeskFlow.Core | Правила и безопасные файловые операции, наблюдение, поиск, JSON-настройки |
-| DeskFlow.App | WPF-интерфейс с MVVM, NotifyIcon, Win32 RegisterHotKey и настройка автозапуска |
-| DeskFlow.Tests | Тесты правил, коллизий, Dry-Run и Undo, блокировки файла, реального PDF/DOCX/TXT и битого конфига |
+| `WinFileOrganizer.Core` | Правила и безопасные файловые операции, наблюдение, поиск, JSON-настройки |
+| `WinFileOrganizer.App` | WPF-интерфейс с MVVM, NotifyIcon, Win32 RegisterHotKey и настройка автозапуска |
+| `WinFileOrganizer.Tests` | 16 тестов (xUnit): правила, коллизии, Dry-Run и Undo, блокировка файла, реальный PDF/DOCX/TXT и битый конфиг |
 
 ## Собрать и проверить
 
 Требуется Windows и [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0).
 
 ```powershell
-dotnet restore DeskFlow.slnx
-dotnet build DeskFlow.slnx -c Release --no-restore
-dotnet test DeskFlow.slnx -c Release --no-build
-dotnet run --project DeskFlow.App -c Release -- --demo --demo-tab=search
+dotnet restore WinFileOrganizer.slnx
+dotnet build WinFileOrganizer.slnx -c Release --no-restore
+dotnet test WinFileOrganizer.slnx -c Release --no-build
+dotnet run --project WinFileOrganizer.App -c Release -- --demo --demo-tab=search
 ```
 
-Демо загружает только синтетические документы, настройки и журнал из отдельной временной папки. В режиме демонстрации автозапуск недоступен. Все картинки выше сделаны из работающего окна DeskFlow в этом режиме.
+Демо загружает только синтетические документы, настройки и журнал из отдельной временной папки. В режиме демонстрации автозапуск недоступен. Все картинки выше сделаны из работающего окна WinFileOrganizer в этом режиме.
 
 Публикация двух Windows x64-версий:
 
@@ -90,6 +103,10 @@ dotnet run --project DeskFlow.App -c Release -- --demo --demo-tab=search
 .\scripts\Publish-Windows.ps1
 ```
 
-Скрипт вызывает **dotnet publish -c Release -r win-x64** с **PublishSingleFile=true** и проверяет, что в каждой папке находится ровно один DeskFlow.App.exe. Выходные каталоги: **artifacts\publish\framework** и **artifacts\publish\self-contained**. Сборка GitHub Actions на **windows-latest** восстанавливает зависимости, собирает решение, прогоняет тесты и сохраняет оба .exe.
+Скрипт вызывает `dotnet publish -c Release -r win-x64` с `PublishSingleFile=true` и проверяет, что в каждой папке находится ровно один `WinFileOrganizer.App.exe`. Выходные каталоги: `artifacts\publish\framework` и `artifacts\publish\self-contained`. Сборка GitHub Actions на `windows-latest` восстанавливает зависимости, собирает решение, прогоняет тесты и сохраняет оба `.exe`.
 
-Чтобы получить те же снимки с демоданными, выполните **.\scripts\Demo-Screens.ps1** после Release-сборки. Сторонние лицензии и уведомления: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Чтобы получить те же снимки с демоданными, выполните `.\scripts\Demo-Screens.ps1` после Release-сборки.
+
+## Лицензия
+
+Код проекта распространяется под лицензией [MIT](LICENSE). Сторонние компоненты и их лицензии: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).

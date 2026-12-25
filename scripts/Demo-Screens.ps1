@@ -1,7 +1,7 @@
 param([string]$ExePath = '', [string]$OutputDirectory = '')
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
-if (-not $ExePath) { $ExePath = Join-Path $root 'DeskFlow.App\bin\Release\net10.0-windows\DeskFlow.App.exe' }
+if (-not $ExePath) { $ExePath = Join-Path $root 'WinFileOrganizer.App\bin\Release\net10.0-windows\WinFileOrganizer.App.exe' }
 if (-not $OutputDirectory) { $OutputDirectory = Join-Path $root ("artifacts\screens-" + [Guid]::NewGuid().ToString('N').Substring(0,8)) }
 $ExePath = (Resolve-Path -LiteralPath $ExePath).Path
 $OutputDirectory = [IO.Path]::GetFullPath($OutputDirectory)

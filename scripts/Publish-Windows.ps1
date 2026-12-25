@@ -3,7 +3,7 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 if (-not $OutputRoot) { $OutputRoot = Join-Path $root 'artifacts\publish' }
 $OutputRoot = [IO.Path]::GetFullPath($OutputRoot)
-$project = Join-Path $root 'DeskFlow.App\DeskFlow.App.csproj'
+$project = Join-Path $root 'WinFileOrganizer.App\WinFileOrganizer.App.csproj'
 
 foreach ($package in @(
     @{ Name = 'framework'; SelfContained = 'false'; Compress = 'false' }
@@ -19,10 +19,10 @@ foreach ($package in @(
     & dotnet @buildArgs
     if ($LASTEXITCODE -ne 0) { throw "dotnet publish failed: $($package.Name)" }
     $files = @(Get-ChildItem -LiteralPath $out -Force)
-    if ($files.Count -ne 1 -or $files[0].Name -ne 'DeskFlow.App.exe' -or $files[0].PSIsContainer) {
-        throw "$out must contain only DeskFlow.App.exe. Use a new OutputRoot if the folder contains older files."
+    if ($files.Count -ne 1 -or $files[0].Name -ne 'WinFileOrganizer.App.exe' -or $files[0].PSIsContainer) {
+        throw "$out must contain only WinFileOrganizer.App.exe. Use a new OutputRoot if the folder contains older files."
     }
-    $manifestPath = Join-Path $build 'bin\DeskFlow.App\release_win-x64\DeskFlow.App.runtimeconfig.json'
+    $manifestPath = Join-Path $build 'bin\WinFileOrganizer.App\release_win-x64\WinFileOrganizer.App.runtimeconfig.json'
     $runtime = (Get-Content -LiteralPath $manifestPath -Raw | ConvertFrom-Json).runtimeOptions
     $embedded = @($runtime.includedFrameworks | Where-Object { $_.name -eq 'Microsoft.WindowsDesktop.App' }).Count -gt 0
     $external = @($runtime.frameworks | Where-Object { $_.name -eq 'Microsoft.WindowsDesktop.App' }).Count -gt 0
@@ -30,5 +30,5 @@ foreach ($package in @(
         ($package.Name -eq 'framework' -and (-not $external -or $embedded))) {
         throw "Unexpected runtime configuration for $($package.Name)"
     }
-    Get-Item -LiteralPath (Join-Path $out 'DeskFlow.App.exe') | Select-Object Name, FullName, Length
+    Get-Item -LiteralPath (Join-Path $out 'WinFileOrganizer.App.exe') | Select-Object Name, FullName, Length
 }
